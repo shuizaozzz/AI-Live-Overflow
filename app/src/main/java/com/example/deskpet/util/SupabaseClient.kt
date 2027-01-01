@@ -18,8 +18,8 @@ import java.net.URL
 object SupabaseClient {
 
     // TODO: 填入你的 Supabase 项目地址与 anon key（下一步配置）
-    const val SUPABASE_URL: String = "https://YOUR_PROJECT.supabase.co"
-    const val SUPABASE_KEY: String = "YOUR_ANON_KEY"
+    const val SUPABASE_URL: String = "https://komifuytunqthmjrqjni.supabase.co"
+    const val SUPABASE_KEY: String = "sb_publishable_fjbkQsTuXhmoPwm2K8AEHw__2MQx9ga"
 
     private const val TIMEOUT = 8000
 
