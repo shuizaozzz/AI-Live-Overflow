@@ -71,9 +71,15 @@ object SupabaseClient {
             conn.connectTimeout = TIMEOUT
             conn.readTimeout = TIMEOUT
             conn.outputStream.use { it.write(body.toString().toByteArray()) }
+            val code = conn.responseCode
+            if (code !in 200..299) {
+                val err = conn.errorStream?.bufferedReader()?.readText()
+                println("postRow $table failed: $code $err")
+            }
             conn.disconnect()
-        } catch (_: Exception) {
-        }
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
     }
 
     // 简易 JSONArray，避免额外依赖
