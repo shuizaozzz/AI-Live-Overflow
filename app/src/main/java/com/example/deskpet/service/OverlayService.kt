@@ -48,6 +48,7 @@ class OverlayService : Service() {
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     private var pollJob: Job? = null
+    private var lastMessageId: String = ""
 
     companion object {
         private const val CHANNEL_ID = "pet_overlay_channel"
@@ -181,11 +182,13 @@ class OverlayService : Service() {
     private fun startPolling() {
         pollJob = scope.launch {
             while (true) {
-                val msg = SupabaseClient.fetchLatestMessage()
-                if (msg != null) {
-                    val content = msg.optString("content")
-                    if (content.isNotBlank()) {
-                        val safe = content.replace("'", "\\'")
+               val msg = SupabaseClient.fetchLatestMessage()
+               if (msg != null) {
+                   val content = msg.optString("content")
+                   val msgId = msg.optString("id").ifBlank { content }
+                   if (content.isNotBlank() && msgId != lastMessageId) {
+                       lastMessageId = msgId
+                       val safe = content.replace("'", "\\'")
                         js("window.petEngine && window.petEngine.say('$safe')")
                     }
                 }
