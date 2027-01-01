@@ -39,7 +39,7 @@ object SupabaseClient {
             if (conn.responseCode == 200) {
                 val body = conn.inputStream.bufferedReader().readText()
                 val arr = JSONArray(body)
-                return@withContext if (arr.length() > 0) arr.getJSONObject(0) else null
+                return@withContext if (arr.length > 0) arr.getJSONObject(0) else null
             }
             conn.disconnect()
             null
