@@ -192,7 +192,7 @@ class OverlayService : Service() {
                         js("window.petEngine && window.petEngine.say('$safe')")
                     }
                 }
-                kotlinx.coroutines.delay(30000) // 每 30s 拉一次
+                kotlinx.coroutines.delay(5000) // 每 5s 拉一次
             }
         }
     }
