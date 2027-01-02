@@ -208,7 +208,7 @@ class OverlayService : Service() {
                     SupabaseClient.postAppUsage(pkg)
                     js("window.petEngine && window.petEngine.onAppSwitch('$pkg')")
                 }
-                kotlinx.coroutines.delay(3000)
+                kotlinx.coroutines.delay(2000)
             }
         }
     }
