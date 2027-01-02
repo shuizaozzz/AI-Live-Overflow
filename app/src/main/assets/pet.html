@@ -114,7 +114,7 @@
     bubble.textContent = text;
     bubble.classList.add('show');
     clearTimeout(bubbleTimer);
-    bubbleTimer = setTimeout(()=> bubble.classList.remove('show'), 4000);
+    bubbleTimer = setTimeout(()=> bubble.classList.remove('show'), 6000);
   }
   function blink(){
     eyes.forEach(e => { e.classList.add('blink'); setTimeout(()=>e.classList.remove('blink'),200); });
