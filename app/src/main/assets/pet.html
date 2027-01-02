@@ -124,9 +124,9 @@
     if(m==='happy') body.classList.add('happy');
     if(m==='sad') body.classList.add('sad');
   }
-  function onTap(){ blink(); say('嘿嘿,别戳我啦 ~'); }
-  function onDoubleTap(){ happyBounce(); say('(*^▽^*) 最喜欢你啦!'); }
-  function onLongPress(){ say('唔……你按住我干嘛?'); }
+  function onTap(){ blink(); }
+  function onDoubleTap(){ happyBounce(); }
+  function onLongPress(){ say( blink(); }
   function happyBounce(){
     body.style.transform='scale(1.15)';
     setTimeout(()=> body.style.transform='scale(1)',300);
