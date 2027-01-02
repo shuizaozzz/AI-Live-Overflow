@@ -126,16 +126,12 @@
   }
   function onTap(){ blink(); }
   function onDoubleTap(){ happyBounce(); }
-  function onLongPress(){ say( blink(); }
+  function onLongPress(){ blink(); }
   function happyBounce(){
     body.style.transform='scale(1.15)';
     setTimeout(()=> body.style.transform='scale(1)',300);
   }
   function onAppSwitch(pkg){
-    if(pkg.indexOf('taobao')>=0) say('📦 又在逛淘宝?克制点哦');
-    else if(pkg.indexOf('douyin')>=0 || pkg.indexOf('tiktok')>=0) say('🎵 刷抖音别刷太晚呀');
-    else if(pkg.indexOf('study')>=0 || pkg.indexOf('xuex')>=0) say('📚 学习辛苦啦,陪着你');
-    else say('切到别的应用啦');
   }
 
   // 暴露给原生层调用
